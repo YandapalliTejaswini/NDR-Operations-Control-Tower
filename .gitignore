@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+pilot_pack.zip
+pilot_pack/
+tms_docs.html
+.DS_Store
+Thumbs.db
