@@ -219,22 +219,6 @@ Copy `.env.example` to `.env`. **Never commit `.env` or real API keys.**
 
 ---
 
-## Deployment (Render / Docker)
-
-### Option A: Render (1-Click Blueprint)
-1. Open [Render](https://render.com) → **New → Blueprint** → connect `YandapalliTejaswini/NDR-Operations-Control-Tower`.
-2. Render reads [`render.yaml`](render.yaml) and builds [`Dockerfile`](Dockerfile) automatically (`node:24-alpine`).
-3. Confirm **`EVAL_HOOKS_ENABLED=true`** and health check `/api/health` is green.
-4. Keep the service URL live in incognito through **31 Jan**.
-
-### Option B: Local Docker
-```bash
-docker build -t dellivery-ndr-rescue .
-docker run -p 3001:3001 -e EVAL_HOOKS_ENABLED=true dellivery-ndr-rescue
-```
-
----
-
 ## Project Structure
 
 ```text
@@ -282,27 +266,8 @@ docker run -p 3001:3001 -e EVAL_HOOKS_ENABLED=true dellivery-ndr-rescue
 
 ---
 
-## AI Usage Log
+👤 Author
 
-In line with India AI Open Round 2 transparency guidelines:
+Yandapalli Tejaswini
 
-| Component | AI Assistance Used | Human Verification & Ownership |
-| :--- | :--- | :--- |
-| **TMS Client (`tmsClient.ts`)** | Scaffolded sliding-window limiter & retry boilerplate | Probed live TMS sandbox directly (`POST /v1/sandbox/tenants`, `/v1/ndr`, `/v1/shipments/{awb}/*`, `/v1/pincodes/{pin}`); verified deterministic `Idempotency-Key`, 500 retries, and lost-response reconciliation via automated unit tests. |
-| **Multilingual Templates & NLU (`templates.ts`, `agent.ts`, `dates.ts`)** | Drafted Hindi/Tamil/Hinglish phrasing & regex skeletons | Refined `address_update` landmark/pincode parsing (including 5-digit malformed pincodes), fixed IST Sunday-skip edge case (Sat Dec 26 → Mon Dec 28), and verified **300/300** on the pilot pack plus 4 live TMS E2E runs. |
-| **Safety Firewall (`safety.ts`)** | Drafted initial PII & policy regex patterns | Caught and fixed `HOUSE_ADDR_RE` greedily consuming pincodes via unit tests and fixed false-positive promise blocks on explicit refusal sentences. |
-| **Frontend UI (`client/src/*`)** | Scaffolded React + Tailwind + Recharts pages | Verified production Vite build, SPA serving, live KPI calculations, Human Takeover flow, and browser Voice TTS script preview. |
-| **Docs & Deployment (`docs/discovery.md`, `ARCHITECTURE.md`, `README.md`)** | Structured markdown outlines & Mermaid diagrams | Verified every endpoint name, env variable, file path, and benchmark number against actual code and command outputs; ran secret scan (`0` secrets). |
-
----
-
-## Pre-Submission Checklist
-
-- [x] Public GitHub repo created after brief unlocked
-- [x] Zero secrets in repo or git history (verified by regex scan; `.env`, `*.sqlite`, `pilot_pack/` in `.gitignore`)
-- [x] `README.md` includes setup, `.env.example`, test logins, feature status, and AI usage log
-- [x] `ARCHITECTURE.md` includes system diagram, data model, idempotency flow, and trade-offs
-- [x] `docs/discovery.md` ≤ 2 pages with users, process, metrics, scope/non-scope, risks
-- [x] Required exact endpoints preserved (`POST /api/eval/conversations`, `POST /api/eval/conversations/{id}/messages`) behind `EVAL_HOOKS_ENABLED`
-- [x] Unit tests (`10/10`) and 300-conversation eval (`300/300`, `0` PII leaks, `₹0.79/rescue`) passing
-- [x] **Live link verified:** https://dellivery-ndr-rescue-2ibo.onrender.com/ (`EVAL_HOOKS_ENABLED=true`, `/api/health` green)
+GitHub: https://github.com/YandapalliTejaswini
